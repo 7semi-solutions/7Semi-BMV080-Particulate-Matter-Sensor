@@ -1,0 +1,76 @@
+HOW TO ADD BOSCH BMV080 FILES INTO 7SEMI LIBRARY
+1. DOWNLOAD BOSCH BMV080 SDK
+
+Download the SDK from the official Bosch website:
+
+https://www.bosch-sensortec.com/software-tools/software/previous-sdk-bmv-080-versions/
+
+You will find Bosch header files and .a library files inside the package.
+
+2. FILES YOU NEED FROM BOSCH SDK
+
+From the extracted SDK, you mainly need:
+
+Header file
+
+bmv080.h
+
+bmv080_defs
+
+Library files (static libraries)
+
+lib_bmv080.a
+
+lib_postProcessor.a
+
+NOTE: These .a files are CPU / toolchain specific.
+Always pick the folder matching your MCU and compiler.
+
+3. WHERE TO COPY FILES IN 7SEMI LIBRARY
+
+Inside your 7Semi_BMV080 library, create this structure:
+
+7Semi_BMV080/
+  ├── src/
+  │   ├── 7Semi_BMV080.cpp
+  │   ├── 7Semi_BMV080.h
+  │   ├── bmv080.h
+  │   └── bmv080_defs/
+  │       └── <architecture>/
+  │           ├── lib_bmv080.a
+  │           └── lib_postProcessor.a
+
+Example for ESP32
+7Semi_BMV080/
+  ├── src/
+  │   ├── 7Semi_BMV080.cpp
+  │   ├── 7Semi_BMV080.h
+  │   ├── bmv080.h
+  │   └── bmv080_defs/
+  │       └── esp32/
+  │           ├── lib_bmv080.a
+  │           └── lib_postProcessor.a
+
+4. IMPORTANT NOTE ABOUT ARDUINO IDE
+
+Arduino IDE does NOT easily link .a files.
+
+How to set linker flags in library.properties
+
+If your board core supports it, add these lines to your library.properties file:
+
+precompiled=true
+ldflags=-l_bmv080 -l_postProcessor
+
+
+This tells the build system to link the precompiled libraries:
+
+lib_bmv080.a
+lib_postProcessor.a
+
+
+Make sure the .a files are placed in:
+
+src/bmv080_defs/<architecture>/
+
+OR use a board core that supports custom linker flags
