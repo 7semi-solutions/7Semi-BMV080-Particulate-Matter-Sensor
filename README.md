@@ -122,8 +122,4 @@ Wrong library selected for your MCU or toolchain
 
 ### License
 
-7Semi wrapper code: MIT (or your chosen license)
-
-Bosch SDK files: Bosch Sensortec license
-
-⚠️ When redistributing Bosch SDK binaries, make sure to include the original Bosch license files.
+7Semi wrapper code: MIT 
